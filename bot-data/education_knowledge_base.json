@@ -1,0 +1,91 @@
+{
+  "education_streams": {
+    "after_10th": [
+      "Science (PCM/PCB/PCMB)",
+      "Commerce",
+      "Arts/Humanities",
+      "Vocational (Polytechnic, ITI, Paramedical)"
+    ],
+    "science_careers": [
+      "Engineering",
+      "Medical",
+      "Research",
+      "Defense",
+      "Aviation"
+    ],
+    "commerce_careers": [
+      "CA",
+      "CS",
+      "MBA",
+      "Banking",
+      "Finance",
+      "Government"
+    ],
+    "arts_careers": [
+      "Civil Services",
+      "Law",
+      "Journalism",
+      "Teaching",
+      "Social Work"
+    ]
+  },
+  "popular_courses": {
+    "engineering": [
+      "Computer Science",
+      "Mechanical",
+      "Civil",
+      "Electrical",
+      "Electronics"
+    ],
+    "medical": [
+      "MBBS",
+      "BDS",
+      "Pharmacy",
+      "Nursing",
+      "Physiotherapy"
+    ],
+    "management": [
+      "MBA",
+      "BBA",
+      "Hotel Management"
+    ],
+    "professional": [
+      "CA",
+      "CS",
+      "Law",
+      "Teaching"
+    ]
+  },
+  "entrance_exams": {
+    "engineering": [
+      "JEE Main",
+      "JEE Advanced",
+      "State CETs"
+    ],
+    "medical": [
+      "NEET-UG"
+    ],
+    "management": [
+      "CAT",
+      "XAT",
+      "MAT"
+    ],
+    "law": [
+      "CLAT",
+      "AILET"
+    ],
+    "design": [
+      "NIFT",
+      "NID"
+    ]
+  },
+  "salary_ranges": {
+    "entry_level": {
+      "engineering": "₹3-8 LPA",
+      "medical": "₹4-8 LPA",
+      "ca": "₹6-12 LPA",
+      "mba": "₹6-15 LPA",
+      "government": "₹3-8 LPA"
+    }
+  }
+}

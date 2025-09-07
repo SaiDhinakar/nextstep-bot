@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextStep Career Guidance Bot</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --primary-light: #818cf8;
+            --primary-dark: #4f46e5;
+            --success-color: #22c55e;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--text-primary);
+        }
+
+        .chat-container {
+            max-width: 800px;
+            margin: 0 auto;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-white);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+        }
+
+        .chat-header h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .chat-header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        .disclaimer {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-left: 4px solid var(--warning-color);
+            padding: 1rem 1.5rem;
+            margin: 0;
+            border-radius: 0;
+        }
+
+        .disclaimer-text {
+            font-size: 0.85rem;
+            color: #92400e;
+            margin: 0;
+        }
+
+        .disclaimer-text i {
+            margin-right: 0.5rem;
+            color: var(--warning-color);
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+            background: var(--bg-light);
+            scroll-behavior: smooth;
+        }
+
+        .message {
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.3s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message-user {
+            text-align: right;
+        }
+
+        .message-bot {
+            text-align: left;
+        }
+
+        .message-content {
+            display: inline-block;
+            max-width: 80%;
+            padding: 1rem 1.25rem;
+            border-radius: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+        }
+
+        .message-user .message-content {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+            color: white;
+            border-bottom-right-radius: 0.5rem;
+        }
+
+        .message-bot .message-content {
+            background: var(--bg-white);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            border-bottom-left-radius: 0.5rem;
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+
+        .feedback-buttons {
+            margin-top: 0.75rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .feedback-btn {
+            background: none;
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            width: 2rem;
+            height: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.85rem;
+        }
+
+        .feedback-btn:hover {
+            background: var(--bg-light);
+            transform: translateY(-1px);
+        }
+
+        .feedback-btn.liked {
+            background: var(--success-color);
+            color: white;
+            border-color: var(--success-color);
+        }
+
+        .feedback-btn.disliked {
+            background: var(--danger-color);
+            color: white;
+            border-color: var(--danger-color);
+        }
+
+        .chat-input-area {
+            background: var(--bg-white);
+            padding: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            box-shadow: 0 -4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .chat-input {
+            flex: 1;
+            border: 2px solid var(--border-color);
+            border-radius: 1.5rem;
+            padding: 0.75rem 1.25rem;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.2s ease;
+            background: var(--bg-light);
+        }
+
+        .chat-input:focus {
+            border-color: var(--primary-color);
+            background: var(--bg-white);
+            box-shadow: 0 0 0 3px rgb(99 102 241 / 0.1);
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            border: none;
+            border-radius: 50%;
+            width: 3rem;
+            height: 3rem;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-md);
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .action-btn {
+            background: var(--bg-white);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--text-secondary);
+        }
+
+        .action-btn:hover {
+            background: var(--bg-light);
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .typing-indicator {
+            display: none;
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+
+        .typing-content {
+            background: var(--bg-white);
+            border: 1px solid var(--border-color);
+            border-radius: 1.5rem;
+            border-bottom-left-radius: 0.5rem;
+            padding: 1rem 1.25rem;
+            display: inline-block;
+            max-width: 80%;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 0.25rem;
+        }
+
+        .typing-dot {
+            width: 0.5rem;
+            height: 0.5rem;
+            background: var(--text-secondary);
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes typing {
+            0%, 80%, 100% {
+                transform: scale(0.8);
+                opacity: 0.5;
+            }
+            40% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .welcome-message {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+        }
+
+        .welcome-message i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .quick-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .quick-action {
+            background: var(--bg-white);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--text-secondary);
+        }
+
+        .quick-action:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 768px) {
+            .chat-container {
+                height: 100vh;
+                margin: 0;
+                border-radius: 0;
+            }
+            
+            .message-content {
+                max-width: 90%;
+            }
+            
+            .chat-header h1 {
+                font-size: 1.25rem;
+            }
+            
+            .disclaimer {
+                padding: 0.75rem 1rem;
+            }
+            
+            .chat-messages {
+                padding: 1rem;
+            }
+            
+            .chat-input-area {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <!-- Header -->
+        <div class="chat-header">
+            <h1><i class="fas fa-graduation-cap me-2"></i>NextStep Career Guidance</h1>
+            <p>Your AI-powered career counselor for Indian education system</p>
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="disclaimer">
+            <p class="disclaimer-text">
+                <i class="fas fa-shield-alt"></i>
+                <strong>Privacy Notice:</strong> Please do not share personal information such as your name, phone number, address, passwords, or any sensitive data. Only share educational details and career interests for guidance.
+            </p>
+        </div>
+
+        <!-- Chat Messages -->
+        <div class="chat-messages" id="chatMessages">
+            <div class="welcome-message">
+                <i class="fas fa-robot"></i>
+                <h3>Welcome to NextStep!</h3>
+                <p>I'm here to help you with career guidance based on the Indian education system. Start by saying hello!</p>
+                
+                <div class="quick-actions">
+                    <div class="quick-action" onclick="sendQuickMessage('Hi')">
+                        <i class="fas fa-wave-square me-1"></i> Say Hello
+                    </div>
+                    <div class="quick-action" onclick="sendQuickMessage('I need career guidance')">
+                        <i class="fas fa-compass me-1"></i> Get Guidance
+                    </div>
+                    <div class="quick-action" onclick="sendQuickMessage('Help me choose a career')">
+                        <i class="fas fa-question-circle me-1"></i> Career Help
+                    </div>
+                </div>
+            </div>
+
+            <!-- Typing indicator -->
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="typing-content">
+                    <div class="typing-dots">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Input -->
+        <div class="chat-input-area">
+            <div class="input-group">
+                <input type="text" class="chat-input" id="messageInput" placeholder="Type your message..." autocomplete="off">
+                <button class="send-btn" id="sendButton" onclick="sendMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="action-btn" onclick="exportConversation()">
+                    <i class="fas fa-download me-1"></i> Export Chat
+                </button>
+                <button class="action-btn" onclick="clearSession()">
+                    <i class="fas fa-trash me-1"></i> Clear Session
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        let messageCount = 0;
+
+        // Enter key to send message
+        document.getElementById('messageInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Focus on input when page loads
+        window.addEventListener('load', function() {
+            document.getElementById('messageInput').focus();
+        });
+
+        function sendQuickMessage(message) {
+            document.getElementById('messageInput').value = message;
+            sendMessage();
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // Clear input and disable send button
+            input.value = '';
+            const sendButton = document.getElementById('sendButton');
+            sendButton.disabled = true;
+            
+            // Add user message to chat
+            addMessage(message, 'user');
+            
+            // Show typing indicator
+            showTypingIndicator();
+            
+            try {
+                const response = await fetch('/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ message: message })
+                });
+                
+                const data = await response.json();
+                
+                // Hide typing indicator
+                hideTypingIndicator();
+                
+                if (response.ok) {
+                    // Add bot response to chat
+                    addMessage(data.response, 'bot', data.message_id);
+                } else {
+                    addMessage('Sorry, I encountered an error. Please try again.', 'bot');
+                }
+            } catch (error) {
+                hideTypingIndicator();
+                addMessage('Sorry, I\'m having trouble connecting. Please check if the server is running.', 'bot');
+            }
+            
+            // Re-enable send button and focus input
+            sendButton.disabled = false;
+            input.focus();
+        }
+
+        function addMessage(content, sender, messageId = null) {
+            const chatMessages = document.getElementById('chatMessages');
+            
+            // Hide welcome message if it exists
+            const welcomeMessage = chatMessages.querySelector('.welcome-message');
+            if (welcomeMessage) {
+                welcomeMessage.style.display = 'none';
+            }
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message message-${sender}`;
+            
+            const now = new Date();
+            const timeString = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            
+            let feedbackButtons = '';
+            if (sender === 'bot' && messageId !== null) {
+                feedbackButtons = `
+                    <div class="feedback-buttons">
+                        <button class="feedback-btn" onclick="giveFeedback(${messageId}, 'like')" title="Helpful">
+                            <i class="fas fa-thumbs-up"></i>
+                        </button>
+                        <button class="feedback-btn" onclick="giveFeedback(${messageId}, 'dislike')" title="Not helpful">
+                            <i class="fas fa-thumbs-down"></i>
+                        </button>
+                    </div>
+                `;
+            }
+            
+            // Create message content div
+            const messageContentDiv = document.createElement('div');
+            messageContentDiv.className = 'message-content';
+            
+            // If content appears to be HTML (contains tags), render as HTML, otherwise as text
+            if (content.includes('<') && content.includes('>')) {
+                messageContentDiv.innerHTML = content;
+            } else {
+                // Convert plain text with line breaks to HTML
+                messageContentDiv.innerHTML = content.replace(/\n/g, '<br>');
+            }
+            
+            // Create time div
+            const timeDiv = document.createElement('div');
+            timeDiv.className = 'message-time';
+            timeDiv.textContent = timeString;
+            
+            // Add content to message
+            messageDiv.appendChild(messageContentDiv);
+            messageDiv.appendChild(timeDiv);
+            
+            // Add feedback buttons if applicable
+            if (feedbackButtons) {
+                const feedbackDiv = document.createElement('div');
+                feedbackDiv.innerHTML = feedbackButtons;
+                messageDiv.appendChild(feedbackDiv.firstElementChild);
+            }
+            
+            chatMessages.appendChild(messageDiv);
+            
+            // Scroll to bottom
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            
+            messageCount++;
+        }
+
+        function showTypingIndicator() {
+            document.getElementById('typingIndicator').style.display = 'block';
+            const chatMessages = document.getElementById('chatMessages');
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function hideTypingIndicator() {
+            document.getElementById('typingIndicator').style.display = 'none';
+        }
+
+        async function giveFeedback(messageId, feedback) {
+            try {
+                // Create enhanced feedback modal
+                const feedbackModal = document.createElement('div');
+                feedbackModal.innerHTML = `
+                    <div style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000; display: flex; align-items: center; justify-content: center;">
+                        <div style="background: white; padding: 2rem; border-radius: 1rem; max-width: 500px; width: 90%; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+                            <h3 style="margin-bottom: 1rem; color: var(--primary-color);">
+                                <i class="fas fa-comment-dots"></i> Feedback for Response
+                            </h3>
+                            <div style="margin-bottom: 1rem;">
+                                <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">How helpful was this response?</label>
+                                <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                                    <button onclick="setFeedbackQuality('helpful')" id="helpfulBtn" style="flex: 1; padding: 0.75rem; border: 2px solid #10b981; background: white; color: #10b981; border-radius: 0.5rem; cursor: pointer; transition: all 0.2s;">
+                                        <i class="fas fa-thumbs-up"></i> Helpful
+                                    </button>
+                                    <button onclick="setFeedbackQuality('not_helpful')" id="notHelpfulBtn" style="flex: 1; padding: 0.75rem; border: 2px solid #ef4444; background: white; color: #ef4444; border-radius: 0.5rem; cursor: pointer; transition: all 0.2s;">
+                                        <i class="fas fa-thumbs-down"></i> Not Helpful
+                                    </button>
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 1rem;">
+                                <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Rate this response (1-5 stars):</label>
+                                <div id="starRating" style="display: flex; gap: 0.25rem; margin-bottom: 1rem;">
+                                    <span onclick="setRating(1)" class="star" data-rating="1" style="font-size: 1.5rem; color: #d1d5db; cursor: pointer;">★</span>
+                                    <span onclick="setRating(2)" class="star" data-rating="2" style="font-size: 1.5rem; color: #d1d5db; cursor: pointer;">★</span>
+                                    <span onclick="setRating(3)" class="star" data-rating="3" style="font-size: 1.5rem; color: #d1d5db; cursor: pointer;">★</span>
+                                    <span onclick="setRating(4)" class="star" data-rating="4" style="font-size: 1.5rem; color: #d1d5db; cursor: pointer;">★</span>
+                                    <span onclick="setRating(5)" class="star" data-rating="5" style="font-size: 1.5rem; color: #d1d5db; cursor: pointer;">★</span>
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 1rem;">
+                                <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Additional comments (optional):</label>
+                                <textarea id="feedbackComment" placeholder="Share your thoughts or suggestions for improvement..." style="width: 100%; padding: 0.75rem; border: 2px solid var(--border-color); border-radius: 0.5rem; min-height: 80px; resize: vertical;"></textarea>
+                            </div>
+                            <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                                <button onclick="closeFeedbackModal()" style="padding: 0.75rem 1.5rem; border: 2px solid var(--border-color); background: white; color: var(--text-secondary); border-radius: 0.5rem; cursor: pointer;">
+                                    Cancel
+                                </button>
+                                <button onclick="submitEnhancedFeedback(${messageId})" style="padding: 0.75rem 1.5rem; border: none; background: var(--primary-color); color: white; border-radius: 0.5rem; cursor: pointer;">
+                                    Submit Feedback
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(feedbackModal);
+                feedbackModal.id = 'feedbackModal';
+                
+                // Set initial feedback if provided
+                if (feedback === 'like') {
+                    setFeedbackQuality('helpful');
+                } else if (feedback === 'dislike') {
+                    setFeedbackQuality('not_helpful');
+                }
+                
+            } catch (error) {
+                console.error('Error opening feedback modal:', error);
+            }
+        }
+
+        let currentFeedback = {
+            quality: null,
+            rating: 0,
+            comment: ''
+        };
+
+        function setFeedbackQuality(quality) {
+            currentFeedback.quality = quality;
+            const helpfulBtn = document.getElementById('helpfulBtn');
+            const notHelpfulBtn = document.getElementById('notHelpfulBtn');
+            
+            helpfulBtn.style.background = 'white';
+            helpfulBtn.style.color = '#10b981';
+            notHelpfulBtn.style.background = 'white';
+            notHelpfulBtn.style.color = '#ef4444';
+            
+            if (quality === 'helpful') {
+                helpfulBtn.style.background = '#10b981';
+                helpfulBtn.style.color = 'white';
+            } else {
+                notHelpfulBtn.style.background = '#ef4444';
+                notHelpfulBtn.style.color = 'white';
+            }
+        }
+
+        function setRating(rating) {
+            currentFeedback.rating = rating;
+            const stars = document.querySelectorAll('.star');
+            stars.forEach((star, index) => {
+                star.style.color = index < rating ? '#fbbf24' : '#d1d5db';
+            });
+        }
+
+        function closeFeedbackModal() {
+            const modal = document.getElementById('feedbackModal');
+            if (modal) {
+                modal.remove();
+            }
+            currentFeedback = { quality: null, rating: 0, comment: '' };
+        }
+
+        async function submitEnhancedFeedback(messageId) {
+            try {
+                currentFeedback.comment = document.getElementById('feedbackComment').value;
+                
+                const response = await fetch('/feedback', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ 
+                        message_id: messageId, 
+                        feedback: currentFeedback.quality,
+                        rating: currentFeedback.rating,
+                        comment: currentFeedback.comment
+                    })
+                });
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    
+                    // Update button states
+                    const messageDiv = document.querySelectorAll('.message-bot')[messageId];
+                    if (messageDiv) {
+                        const buttons = messageDiv.querySelectorAll('.feedback-btn');
+                        buttons.forEach(btn => {
+                            btn.classList.remove('liked', 'disliked');
+                        });
+                        
+                        if (currentFeedback.quality === 'helpful') {
+                            buttons[0].classList.add('liked');
+                        } else if (currentFeedback.quality === 'not_helpful') {
+                            buttons[1].classList.add('disliked');
+                        }
+                    }
+                    
+                    // Show success message
+                    addMessage('✅ Thank you for your feedback! It helps me improve my responses.', 'bot');
+                    
+                    closeFeedbackModal();
+                } else {
+                    throw new Error('Failed to submit feedback');
+                }
+            } catch (error) {
+                console.error('Error submitting feedback:', error);
+                addMessage('❌ Sorry, there was an error submitting your feedback.', 'bot');
+                closeFeedbackModal();
+            }
+        }
+
+        async function exportConversation() {
+            try {
+                const response = await fetch('/export');
+                const data = await response.json();
+                
+                if (response.ok) {
+                    // Create and download file
+                    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `nextstep-conversation-${new Date().toISOString().split('T')[0]}.json`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                    
+                    // Show success message
+                    addMessage('📥 Your conversation has been exported successfully!', 'bot');
+                }
+            } catch (error) {
+                addMessage('❌ Sorry, there was an error exporting your conversation.', 'bot');
+            }
+        }
+
+        async function clearSession() {
+            if (confirm('Are you sure you want to clear this session? This will delete all conversation history.')) {
+                try {
+                    const response = await fetch('/clear_session', {
+                        method: 'POST'
+                    });
+                    
+                    if (response.ok) {
+                        // Reload page to start fresh
+                        location.reload();
+                    }
+                } catch (error) {
+                    console.error('Error clearing session:', error);
+                }
+            }
+        }
+
+        // Handle page unload
+        window.addEventListener('beforeunload', function(e) {
+            // Session will be maintained until user explicitly clears it or closes browser
+        });
+    </script>
+</body>
+</html>

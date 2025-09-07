@@ -1,0 +1,175 @@
+{
+  "indian_education_system": {
+    "after_10th_options": {
+      "traditional_streams": {
+        "science": {
+          "description": "Focuses on Mathematics, Physics, Chemistry, and Biology",
+          "combinations": [
+            {
+              "name": "PCM (Physics, Chemistry, Mathematics)",
+              "subjects": ["Physics", "Chemistry", "Mathematics", "English", "Optional subject"],
+              "career_paths": ["Engineering (B.Tech/B.E.)", "Architecture", "Computer Science", "Aviation", "Navy/Air Force", "B.Sc."],
+              "entrance_exams": ["JEE Main", "JEE Advanced", "State CETs"],
+              "salary_range": "₹3-25 LPA",
+              "top_colleges": ["IITs", "NITs", "IIITs", "State Engineering Colleges"]
+            },
+            {
+              "name": "PCB (Physics, Chemistry, Biology)",
+              "subjects": ["Physics", "Chemistry", "Biology", "English", "Optional subject"],
+              "career_paths": ["Medical (MBBS/BDS)", "Nursing", "Pharmacy", "Biotechnology", "Physiotherapy", "Veterinary Science"],
+              "entrance_exams": ["NEET-UG"],
+              "salary_range": "₹2-50 LPA",
+              "top_colleges": ["AIIMS", "CMC Vellore", "JIPMER", "Government Medical Colleges"]
+            },
+            {
+              "name": "PCMB (Physics, Chemistry, Mathematics, Biology)",
+              "subjects": ["Physics", "Chemistry", "Mathematics", "Biology", "English"],
+              "career_paths": ["Both medical and engineering options", "Biomedical Engineering", "Agricultural Science", "Environmental Science"],
+              "advantages": ["Flexibility to choose between Engineering (JEE) and Medical (NEET)", "Access to interdisciplinary fields", "More career options"],
+              "entrance_exams": ["JEE Main", "JEE Advanced", "NEET-UG"]
+            }
+          ]
+        },
+        "commerce": {
+          "description": "Focuses on business, finance, and economic activities",
+          "subjects": ["Accountancy", "Business Studies", "Economics", "Mathematics/Computer Science", "English"],
+          "career_paths": ["CA (Chartered Accountant)", "CS (Company Secretary)", "MBA", "BBA", "B.Com", "Banking", "Finance", "Insurance"],
+          "salary_range": "₹2-50 LPA",
+          "professional_courses": {
+            "CA": {"duration": "3-4 years", "salary": "₹8-50 LPA", "success_rate": "5-10%"},
+            "CS": {"duration": "3 levels", "salary": "₹6-25 LPA", "advantage": "Lower competition than CA"},
+            "MBA": {"duration": "2 years", "salary": "₹6-30 LPA", "specializations": ["Finance", "Marketing", "HR", "Operations"]}
+          }
+        },
+        "arts_humanities": {
+          "description": "Focuses on literature, social sciences, and cultural studies",
+          "subjects": ["History", "Geography", "Political Science", "Sociology", "Psychology", "English", "Languages", "Economics"],
+          "career_paths": ["BA", "Journalism", "Law", "Civil Services", "Social Work", "Teaching", "Mass Communication", "Foreign Languages"],
+          "prestigious_exams": {
+            "UPSC": {"posts": ["IAS", "IPS", "IFS"], "salary": "₹7-12 LPA", "prestige": "Ultimate prestige"},
+            "Judicial_Services": {"posts": ["Judge", "Magistrate"], "recruitment": "State & Central"},
+            "NET_SET": {"purpose": "College teaching", "eligibility": "Post-graduation"}
+          }
+        }
+      },
+      "vocational_technical": {
+        "polytechnic": {
+          "duration": "3 years",
+          "description": "Diploma in Engineering",
+          "specializations": ["Computer Engineering", "Mechanical Engineering", "Civil Engineering", "Electrical Engineering", "Electronics & Communication"],
+          "career_prospects": ["Junior Engineer", "Technician", "Technical Assistant", "Further studies (B.Tech lateral entry)"],
+          "salary_range": "₹2-6 LPA"
+        },
+        "iti_courses": {
+          "duration": "1-2 years",
+          "description": "Industrial Training Institute courses",
+          "specializations": ["Electrician", "Fitter", "Welder", "Machinist", "Computer Operator", "Automobile Mechanic"],
+          "career_prospects": ["Skilled technician", "Government jobs", "Private sector technical jobs", "Self-employment"],
+          "salary_range": "₹2-5 LPA"
+        }
+      }
+    },
+    "tamil_nadu_specific": {
+      "samacheer_kalvi": {
+        "description": "Tamil Nadu's Uniform System of School Education",
+        "features": ["Same syllabus for all schools", "Uniform textbooks", "Equal opportunities", "Integration of different school types"],
+        "medium": ["Tamil", "English"]
+      },
+      "hsc_groups": {
+        "academic": {
+          "science": "101-110",
+          "commerce": "201-210", 
+          "arts": "301-310"
+        },
+        "vocational": {
+          "codes": "701-800",
+          "specializations": ["Agriculture", "Textile Technology", "Automobile Engineering", "Computer Hardware", "Nursing", "Hotel Management", "Fashion Designing", "Beauty & Wellness"]
+        }
+      },
+      "tnea_admission": {
+        "description": "Tamil Nadu Engineering Admissions",
+        "process": "Based on 12th marks (no separate entrance exam)",
+        "reservation": "69% for various categories",
+        "counseling": "Multiple rounds by Anna University"
+      }
+    },
+    "entrance_examinations": {
+      "engineering": {
+        "national": {
+          "JEE_Main": {"for": "NITs, IIITs, CFTIs", "frequency": "Twice a year", "subjects": "Physics, Chemistry, Mathematics"},
+          "JEE_Advanced": {"for": "IITs", "frequency": "Once a year", "eligibility": "JEE Main qualified"}
+        },
+        "state": {
+          "TNEA": {"state": "Tamil Nadu", "process": "12th marks based"},
+          "COMEDK": {"state": "Karnataka"},
+          "TS_EAMCET": {"state": "Telangana"},
+          "MH_CET": {"state": "Maharashtra"}
+        }
+      },
+      "medical": {
+        "NEET_UG": {"mandatory": true, "for": "All medical courses", "subjects": "Physics, Chemistry, Biology", "eligibility": "12th PCB with 50% marks"}
+      },
+      "management": {
+        "CAT": {"for": "IIMs and top B-schools"},
+        "XAT": {"for": "XLRI and associates"},
+        "SNAP": {"for": "Symbiosis institutes"},
+        "MAT": {"for": "Various management institutes"}
+      }
+    },
+    "government_jobs": {
+      "central": {
+        "UPSC": {
+          "process": ["Preliminary", "Main", "Interview"],
+          "services": ["IAS", "IPS", "IFS"],
+          "salary": "₹7-12 LPA",
+          "attempts": {"General": 6, "OBC": 9, "SC_ST": "unlimited"}
+        },
+        "SSC_CGL": {
+          "posts": ["Assistant", "Inspector", "Sub-Inspector"],
+          "salary": "₹4-7 LPA",
+          "stages": 4
+        },
+        "Banking": {
+          "IBPS_PO": {"salary": "₹4-8 LPA", "role": "Probationary Officer"},
+          "IBPS_Clerk": {"salary": "₹2.5-4 LPA", "role": "Clerical positions"},
+          "SBI": {"bank": "State Bank of India", "largest": true},
+          "RBI_Grade_B": {"salary": "₹8-15 LPA", "bank": "Central bank"}
+        }
+      }
+    },
+    "salary_job_market": {
+      "entry_level": {
+        "engineering": {
+          "computer_science": {"range": "₹3-8 LPA", "companies": ["TCS", "Infosys", "Wipro", "Accenture"]},
+          "mechanical": {"range": "₹2.5-6 LPA", "companies": ["Tata Motors", "Mahindra", "L&T", "BHEL"]},
+          "civil": {"range": "₹2-5 LPA", "companies": ["L&T", "DLF", "Sobha", "Godrej Properties"]},
+          "electrical": {"range": "₹2.5-6 LPA", "companies": ["Siemens", "ABB", "Schneider Electric", "BHEL"]}
+        },
+        "medical": {
+          "mbbs_government": {"range": "₹4-8 LPA", "growth": "Increases significantly with specialization"},
+          "mbbs_private": {"range": "₹2-5 LPA", "note": "Varies by location and hospital"},
+          "pharmacy": {"range": "₹2-4 LPA", "sectors": ["Pharmaceuticals", "Hospitals", "Government"]}
+        }
+      },
+      "growth_sectors": {
+        "high_growth": ["Data Science", "AI/ML", "Cybersecurity", "Digital Marketing", "Cloud Computing"],
+        "stable": ["Civil Engineering", "Mechanical Engineering", "Teaching", "Healthcare"],
+        "traditional": ["Banking", "Accounting", "Government Services", "Legal Services"]
+      }
+    },
+    "skills_requirements": {
+      "technical": {
+        "software_development": ["Programming Languages", "Database Management", "Web Technologies", "Problem Solving"],
+        "data_science": ["Statistics", "Python/R", "Machine Learning", "Data Visualization"],
+        "cybersecurity": ["Network Security", "Ethical Hacking", "Risk Assessment", "Compliance"],
+        "digital_marketing": ["SEO", "Social Media", "Content Marketing", "Analytics"]
+      },
+      "soft_skills": {
+        "communication": "Essential for all careers",
+        "leadership": "Important for management roles",
+        "teamwork": "Critical in most work environments",
+        "problem_solving": "Valuable across all domains"
+      }
+    }
+  }
+}
