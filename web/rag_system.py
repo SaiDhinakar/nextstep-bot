@@ -96,7 +96,7 @@ class NextStepRAG:
         self.conversations = {}
         
         # Feedback storage
-        self.feedback_file = "./web/chat_data/feedback_data.json"
+        self.feedback_file = "./chat_data/feedback_data.json"
         os.makedirs(os.path.dirname(self.feedback_file), exist_ok=True)
         
     def _initialize_collection(self):

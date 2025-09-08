@@ -369,25 +369,6 @@ def update_feedback(session_id, message_id, feedback_data):
     except Exception as e:
         logger.error(f"Error updating feedback: {e}")
 
-@app.route('/export', methods=['GET'])
-def export_conversation():
-    """Export conversation data"""
-    try:
-        conversation = session.get('conversation', [])
-        
-        # Create export data
-        export_data = {
-            'session_id': session.get('session_id'),
-            'export_timestamp': datetime.now().isoformat(),
-            'conversation': conversation
-        }
-        
-        return jsonify(export_data)
-        
-    except Exception as e:
-        print(f"Error in export endpoint: {e}")
-        return jsonify({'error': 'Internal server error'}), 500
-
 @app.route('/clear_session', methods=['POST'])
 def clear_session():
     """Clear current session"""
@@ -410,32 +391,6 @@ def format_bot_response(message):
     message = message.replace('\n', '<br>')
     
     return message
-
-def save_conversation(conversation_entry):
-    """Save conversation to file"""
-    try:
-        filename = f"{DATA_DIR}/conversations.jsonl"
-        with open(filename, 'a', encoding='utf-8') as f:
-            f.write(json.dumps(conversation_entry) + '\n')
-    except Exception as e:
-        print(f"Error saving conversation: {e}")
-
-def update_feedback(session_id, message_id, feedback):
-    """Update feedback for a specific message"""
-    try:
-        # For simplicity, we'll append feedback updates to a separate file
-        feedback_entry = {
-            'timestamp': datetime.now().isoformat(),
-            'session_id': session_id,
-            'message_id': message_id,
-            'feedback': feedback
-        }
-        
-        filename = f"{DATA_DIR}/feedback.jsonl"
-        with open(filename, 'a', encoding='utf-8') as f:
-            f.write(json.dumps(feedback_entry) + '\n')
-    except Exception as e:
-        print(f"Error updating feedback: {e}")
 
 if __name__ == '__main__':
     print("🚀 Starting NextStep Career Guidance Bot with RAG System")
