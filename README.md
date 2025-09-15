@@ -1,6 +1,6 @@
 # Next Step Bot
 
-Python version : 3.10+
+Python version : 3.10 - 3.12
 
 Make sure you've installed python 3.10 or above in your system
 
